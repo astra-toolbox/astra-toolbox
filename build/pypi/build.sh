@@ -15,7 +15,7 @@ git clone --depth 1 --branch ${BRANCH} ${URL}
 cd astra-toolbox/build/linux
 
 ./autogen.sh
-for PYTHON_VERSION in 3.10 3.11 3.12 3.13 3.14 3.14t ; do
+for PYTHON_VERSION in 3.11 3.12 3.13 3.14 3.14t 3.15 3.15t ; do
     ./configure --with-python=python${PYTHON_VERSION} \
                 --with-cuda=/usr/local/cuda-12.9 \
                 --with-install-type=module
