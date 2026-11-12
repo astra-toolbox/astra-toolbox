@@ -66,6 +66,17 @@ def projection_geometry(i):
     return p.projection_geometry(i)
 
 
+def projection_shape(i):
+    """Get shape of a projection for a projector.
+
+    :param i: ID of projector.
+    :type i: :class:`int`
+    :returns: :class:`tuple` -- projection shape
+
+    """
+    return p.projection_shape(i)
+
+
 def volume_geometry(i):
     """Get volume geometry of a projector.
 
@@ -75,6 +86,17 @@ def volume_geometry(i):
 
     """
     return p.volume_geometry(i)
+
+
+def volume_shape(i):
+    """Get shape of a volume for a projector.
+
+    :param i: ID of projector.
+    :type i: :class:`int`
+    :returns: :class:`tuple` -- volume shape
+
+    """
+    return p.volume_shape(i)
 
 
 def weights_single_ray(i, projection_index, detector_index):

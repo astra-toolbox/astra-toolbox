@@ -96,6 +96,11 @@ def projection_geometry(i):
     del cfg
     return dct
 
+def projection_shape(i):
+    cdef CProjector3D * proj = getObject(i)
+    return ( proj.getProjectionGeometry().getDetectorRowCount(),
+             proj.getProjectionGeometry().getProjectionCount(),
+             proj.getProjectionGeometry().getDetectorColCount() )
 
 def volume_geometry(i):
     cdef CProjector3D * proj = getObject(i)
@@ -104,6 +109,11 @@ def volume_geometry(i):
     del cfg
     return dct
 
+def volume_shape(i):
+    cdef CProjector3D * proj = getObject(i)
+    return ( proj.getVolumeGeometry().getGridSliceCount(),
+             proj.getVolumeGeometry().getGridRowCount(),
+             proj.getVolumeGeometry().getGridColCount() )
 
 def weights_single_ray(i, projection_index, detector_index):
     raise NotImplementedError("Not yet implemented")
