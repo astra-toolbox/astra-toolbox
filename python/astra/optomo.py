@@ -229,8 +229,7 @@ class OpTomoTranspose(scipy.sparse.linalg.LinearOperator):
     """
     def __init__(self,parent):
         self.parent = parent
-        self.dtype = np.float32
-        self.shape = (parent.shape[1], parent.shape[0])
+        super().__init__( np.float32, (self.parent.vsize, self.parent.ssize) )
         try:
             self.T = self.parent
         except AttributeError:
