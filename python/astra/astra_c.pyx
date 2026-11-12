@@ -134,6 +134,13 @@ def delete(ids):
         if ptr:
             ptr.remove(i)
 
+def get_type(idx):
+    ptr = PyIndexManager.getSingletonPtr().get(idx)
+    if ptr:
+        return wrap_from_bytes(ptr.getType())
+    else:
+        return None
+
 def info(ids):
     try:
       import collections.abc as abc
