@@ -41,9 +41,9 @@ from . import data3d_c
 from . import projector_c
 from . import algorithm_c
 from . import matrix_c
-import warnings
 
 def show_deprecated_matlab_interface_warning(name):
+    import warnings
     warnings.warn("The astra.matlab." + name + " interface is deprecated in astra-2.6 and will be removed in astra-3.0. Please use the astra." + name + " submodule directly.", category=FutureWarning, stacklevel=3)
 
 
