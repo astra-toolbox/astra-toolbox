@@ -32,9 +32,9 @@ from . import projector
 from .log import AstraError
 import inspect
 import traceback
-import warnings
 
 def show_deprecated_plugin_warning(className):
+    import warnings
     from .plugins import SIRTPlugin, CGLSPlugin
     if className is SIRTPlugin:
         warnings.warn("Plugin support is deprecated in astra-2.6 and will be removed in astra-3.0. Instead of SIRT-PLUGIN, please use the function astra.solvers.SIRT.", category=FutureWarning, stacklevel=3)
