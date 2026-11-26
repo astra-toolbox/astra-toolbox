@@ -193,14 +193,14 @@ IF HAVE_CUDA==True:
                 with nogil:
                     ret = m.doFP(projector, vols, projs, eMode)
                 if not ret:
-                    AstraError("Failed to perform FP", append_log=True)
+                    raise AstraError("Failed to perform FP", append_log=True)
             elif t == "BP":
                 with nogil:
                     ret = m.doBP(projector, vols, projs, eMode)
                 if not ret:
-                    AstraError("Failed to perform BP", append_log=True)
+                    raise AstraError("Failed to perform BP", append_log=True)
             else:
-                AstraError("Internal error: wrong op type")
+                raise AstraError("Internal error: wrong op type")
         finally:
             del pVol
             del pProj
