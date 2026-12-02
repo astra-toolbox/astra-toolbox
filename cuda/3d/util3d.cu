@@ -531,7 +531,7 @@ __global__ void dev_permute_XYZ_to_ZXY_subX(void* D_outData, void* D_volData,
 		return;
 
 	const int volY = blockIdx.x * g_permuteBlock1 + threadIdx.x;
-	if (volY > dims.iVolY)
+	if (volY >= dims.iVolY)
 		return;
 	const int startVolZ = blockIdx.y * g_permuteBlock2;
 	int endVolZ = startVolZ + g_permuteBlock2;
@@ -598,7 +598,7 @@ __global__ void dev_permute_XYZ_to_XZY_subY(void* D_outData, void* D_volData,
 		return;
 
 	const int volX = blockIdx.x * g_permuteBlock1 + threadIdx.x;
-	if (volX > dims.iVolX)
+	if (volX >= dims.iVolX)
 		return;
 	const int startVolZ = blockIdx.y * g_permuteBlock2;
 	int endVolZ = startVolZ + g_permuteBlock2;
