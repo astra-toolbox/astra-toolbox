@@ -298,8 +298,6 @@ __global__ void cone_FP_diff_t(float* D_projData, unsigned int projPitch,
 
 		for (int s = startSlice; s < endSlice; ++s)
 		{
-			// TODO: check effect of anisotropic voxels on derivative
-
 			// derivative in direction 0: we sample at cusp between neighbouring voxel planes, so take avg of neighbours
 			// derivative in directions 1 or 2: use slope between samples at two nearest voxel planes
 
@@ -559,6 +557,7 @@ bool ConeFP_t::dispatchKernel(float *D_projData, unsigned int projPitch,
 			return false;
 		}
 
+		// 0 is along layers, 1 and 2 are texture XY
 		int diffDirection = 0;
 
 		const int DX[] = { 0, 1, 1 };
@@ -580,7 +579,12 @@ bool ConeFP_t::dispatchKernel(float *D_projData, unsigned int projPitch,
 			break;
 		}
 
-		return dispatchDiff_internal(timesS, diffDirection, dimGrid, dimBlock, stream, D_projData, projPitch, D_texObj, fStartSlice, blockDims, dims.iProjAngles, params.volScale.fX, params.volScale.fY, params.volScale.fY, params.fOutputScale, g_detBlockV, g_blockSlices);
+		float voxelSize[3];
+		voxelSize[DX[majordim]] = params.volScale.fX;
+		voxelSize[DY[majordim]] = params.volScale.fY;
+		voxelSize[DZ[majordim]] = params.volScale.fZ;
+
+		return dispatchDiff_internal(timesS, diffDirection, dimGrid, dimBlock, stream, D_projData, projPitch, D_texObj, fStartSlice, blockDims, dims.iProjAngles, voxelSize[1], voxelSize[2], voxelSize[0], params.fOutputScale, g_detBlockV, g_blockSlices);
 	}
 	case ker3d_sum_square_weights:
 		// Unsupported (TODO: warn)
