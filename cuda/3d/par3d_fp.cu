@@ -275,8 +275,13 @@ __global__ void par3D_FP_diff_t(float* D_projData, unsigned int projPitch,
 
 		float fVal = 0.0f;
 
-		float fx = ax * fStartSlice + bx + 0.5f*blockDims.iVolX - 0.5f + 0.5f;
-		float fy = ay * fStartSlice + by + 0.5f*blockDims.iVolY - 0.5f + 0.5f;
+		// Along layers (DIFF == 0), border mode is not supported, so we need to
+		// implement zero-padding ourselves
+		const int startSlice = (DIFF == 0) ? -1 : 0;
+		const int endSlice = (DIFF == 0) ? sliceCount + 1 : sliceCount;
+
+		float fx = ax * (fStartSlice + startSlice) + bx + 0.5f*blockDims.iVolX - 0.5f + 0.5f;
+		float fy = ay * (fStartSlice + startSlice) + by + 0.5f*blockDims.iVolY - 0.5f + 0.5f;
 
 		float fdS, fS;
 		if (TIMESS) {
@@ -287,7 +292,7 @@ __global__ void par3D_FP_diff_t(float* D_projData, unsigned int projPitch,
 			fS = 1.0f;
 		}
 
-		for (int s = 0; s < sliceCount; ++s)
+		for (int s = startSlice; s < endSlice; ++s)
 		{
 			// TODO: check effect of anisotropic voxels on derivative
 
@@ -295,7 +300,10 @@ __global__ void par3D_FP_diff_t(float* D_projData, unsigned int projPitch,
 			// derivative in directions 1 or 2: use slope between samples at two nearest voxel planes
 
 			if (DIFF == 0) {
-				fVal += 0.5f * fS * (tex2DLayered<float>(tex, fx, fy, s + 1) - tex2DLayered<float>(tex, fx, fy, s - 1)) / fvz;
+				// Manual zero-padding beyond first/last slice
+				const float fNext = (s + 1 < sliceCount) ? tex2DLayered<float>(tex, fx, fy, s + 1) : 0.0f;
+				const float fPrev = (s > 0) ? tex2DLayered<float>(tex, fx, fy, s - 1) : 0.0f;
+				fVal += 0.5f * fS * (fNext - fPrev) / fvz;
 			} else if (DIFF == 1) {
 				fVal += fS * (tex2DLayered<float>(tex, roundf(fx) + 0.5f, fy, s) - tex2DLayered<float>(tex, roundf(fx) - 0.5f, fy, s)) / fvx;
 			} else if (DIFF == 2) {
