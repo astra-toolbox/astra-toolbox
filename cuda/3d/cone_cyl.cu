@@ -358,7 +358,7 @@ __global__ void cylcone_BP_t(float* D_volData, unsigned int volPitch,
 		ay /= fvy;
 
 		const float bx = fSrcX / fvx - ax * fSrcZ;
-		const float by = fSrcY / fvy - ax * fSrcZ;
+		const float by = fSrcY / fvy - ay * fSrcZ;
 
 		ax *= fvz;
 		ay *= fvz;
