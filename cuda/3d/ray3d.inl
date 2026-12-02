@@ -177,7 +177,7 @@ bool RayDrivenProjector3D<TCBUF,PROJ>::project(cudaPitchedPtr D_volumeData,
 				if (mode != MODE_BACKWARD) {
 					ok &= dispatchKernel((float*)D_projData.ptr, D_projData.pitch/sizeof(float), D_texObj, fStartSlice, dims, blockDims, params, majordim, **stream);
 				} else {
-					ok &= dispatchKernel_BP((float*)D_projData.ptr, D_projData.pitch/sizeof(float), (float*)D_tmpVolBuffer.ptr, D_tmpVolBuffer.pitch/sizeof(float), fStartSlice, dims, blockDims, params, majordim, **stream);
+					ok &= dispatchKernel_BP((float*)D_tmpVolBuffer.ptr, D_tmpVolBuffer.pitch/sizeof(float), (float*)D_projData.ptr, D_projData.pitch/sizeof(float), fStartSlice, dims, blockDims, params, majordim, **stream);
 				}
 				if (!ok)
 					break;
