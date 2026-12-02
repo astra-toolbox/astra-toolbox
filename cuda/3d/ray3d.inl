@@ -134,6 +134,9 @@ bool RayDrivenProjector3D<TCBUF,PROJ>::project(cudaPitchedPtr D_volumeData,
 				} else if (majordim == 1) {
 					permute_XYZ_to_XZY_subY(D_tmpVolBuffer, D_volumeData, i, blockDims, dims, false, **stream);
 				}
+			} else if (mode == MODE_BACKWARD && majordim != 2) {
+				// The kernel adds into the buffer, which is then added to D_volumeData
+				ok &= zeroVolumeData(D_tmpVolBuffer, blockDims, **stream);
 			}
 			if (mode != MODE_FW_NOINPUT && majordim == 2) {
 				// We can directly point D_tmpVolBuffer at the right slices of D_volumeData
