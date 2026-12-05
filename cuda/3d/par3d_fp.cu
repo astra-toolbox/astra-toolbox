@@ -275,27 +275,33 @@ __global__ void par3D_FP_diff_t(float* D_projData, unsigned int projPitch,
 
 		float fVal = 0.0f;
 
-		float fx = ax * fStartSlice + bx + 0.5f*blockDims.iVolX - 0.5f + 0.5f;
-		float fy = ay * fStartSlice + by + 0.5f*blockDims.iVolY - 0.5f + 0.5f;
+		// Along layers (DIFF == 0), border mode is not supported, so we need to
+		// implement zero-padding ourselves
+		const int startSlice = (DIFF == 0) ? -1 : 0;
+		const int endSlice = (DIFF == 0) ? sliceCount + 1 : sliceCount;
+
+		float fx = ax * (fStartSlice + startSlice) + bx + 0.5f*blockDims.iVolX - 0.5f + 0.5f;
+		float fy = ay * (fStartSlice + startSlice) + by + 0.5f*blockDims.iVolY - 0.5f + 0.5f;
 
 		float fdS, fS;
 		if (TIMESS) {
 			fdS = copysignf(fDistCorr, fRayZ);
-			fS = fStartSlice - fDetZ * fdS;
+			fS = (fStartSlice - fDetZ) * fdS;
 		} else {
 			fdS = 0.0f;
 			fS = 1.0f;
 		}
 
-		for (int s = 0; s < sliceCount; ++s)
+		for (int s = startSlice; s < endSlice; ++s)
 		{
-			// TODO: check effect of anisotropic voxels on derivative
-
 			// derivative in direction 0: we sample at cusp between neighbouring voxel planes, so take avg of neighbours
 			// derivative in directions 1 or 2: use slope between samples at two nearest voxel planes
 
 			if (DIFF == 0) {
-				fVal += 0.5f * fS * (tex2DLayered<float>(tex, fx, fy, s + 1) - tex2DLayered<float>(tex, fx, fy, s - 1)) / fvz;
+				// Manual zero-padding beyond first/last slice
+				const float fNext = (s + 1 < sliceCount) ? tex2DLayered<float>(tex, fx, fy, s + 1) : 0.0f;
+				const float fPrev = (s > 0) ? tex2DLayered<float>(tex, fx, fy, s - 1) : 0.0f;
+				fVal += 0.5f * fS * (fNext - fPrev) / fvz;
 			} else if (DIFF == 1) {
 				fVal += fS * (tex2DLayered<float>(tex, roundf(fx) + 0.5f, fy, s) - tex2DLayered<float>(tex, roundf(fx) - 0.5f, fy, s)) / fvx;
 			} else if (DIFF == 2) {
@@ -645,6 +651,7 @@ bool Par3DFP_t::dispatchKernel(float *D_projData, unsigned int projPitch,
 			return false;
 		}
 
+		// 0 is along layers, 1 and 2 are texture XY
 		int diffDirection = 0;
 
 		const int DX[] = { 0, 1, 1 };
@@ -666,7 +673,12 @@ bool Par3DFP_t::dispatchKernel(float *D_projData, unsigned int projPitch,
 			break;
 		}
 
-		return dispatchDiff_internal(timesS, diffDirection, dimGrid, dimBlock, stream, D_projData, projPitch, D_texObj, fStartSlice, blockDims, dims.iProjAngles, params.volScale.fX, params.volScale.fY, params.volScale.fY, params.fOutputScale, g_detBlockV, g_blockSlices);
+		float voxelSize[3];
+		voxelSize[DX[majordim]] = params.volScale.fX;
+		voxelSize[DY[majordim]] = params.volScale.fY;
+		voxelSize[DZ[majordim]] = params.volScale.fZ;
+
+		return dispatchDiff_internal(timesS, diffDirection, dimGrid, dimBlock, stream, D_projData, projPitch, D_texObj, fStartSlice, blockDims, dims.iProjAngles, voxelSize[1], voxelSize[2], voxelSize[0], params.fOutputScale, g_detBlockV, g_blockSlices);
 	}
 	case ker3d_sum_square_weights:
 		if (params.iRaysPerDetDim == 1) {
