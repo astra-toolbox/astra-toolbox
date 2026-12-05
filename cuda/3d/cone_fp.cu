@@ -290,7 +290,7 @@ __global__ void cone_FP_diff_t(float* D_projData, unsigned int projPitch,
 		float fdS, fS;
 		if (TIMESS) {
 			fdS = copysignf(fDistCorr, fDetZ - fSrcZ);
-			fS = (fStartSlice - fDetZ) * fdS;
+			fS = (fStartSlice + startSlice - fDetZ) * fdS;
 		} else {
 			fdS = 0.0f;
 			fS = 1.0f;

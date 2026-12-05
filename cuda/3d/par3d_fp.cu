@@ -286,7 +286,7 @@ __global__ void par3D_FP_diff_t(float* D_projData, unsigned int projPitch,
 		float fdS, fS;
 		if (TIMESS) {
 			fdS = copysignf(fDistCorr, fRayZ);
-			fS = (fStartSlice - fDetZ) * fdS;
+			fS = (fStartSlice + startSlice - fDetZ) * fdS;
 		} else {
 			fdS = 0.0f;
 			fS = 1.0f;
