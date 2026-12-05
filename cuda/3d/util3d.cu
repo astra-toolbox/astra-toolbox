@@ -665,7 +665,7 @@ __global__ void dev_permute_UTV_to_UVT_subT(void* D_outData, void* D_projData,
 		return;
 
 	const int projU = blockIdx.x * g_permuteBlock1 + threadIdx.x;
-	if (projU > dims.iProjU)
+	if (projU >= dims.iProjU)
 		return;
 	const int startProjV = blockIdx.y * g_permuteBlock2;
 	int endProjV = startProjV + g_permuteBlock2;
