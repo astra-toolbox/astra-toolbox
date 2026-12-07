@@ -84,6 +84,22 @@ def data_op(op, data, scalar, gpu_core, mask=None):
 def add_noise_to_sino(sinogram_in, I0, seed=None):
     """Adds Poisson noise to a sinogram.
 
+    This function is deprecated, and will be removed in astra-3.0.
+    Please consider using other tools to generate noise, or use
+    astra.legacy_add_noise_to_sino if you need this exact behaviour for
+    continuity or reproducibility.
+
+    This function adds Poisson noise to a sinogram. It assumes the input
+    sinogram is in the linear attenuation domain. The conversion to the
+    photon count domain is done by normalizing its maximum value to -1.0,
+    taking the exponential, and scaling by I0. After that, Poisson noise is
+    generated. The result is then converted back to the linear
+    attenuation domain by inverting the conversion to photon counts.
+
+    Please note that this normalization of the maximum value yields values
+    that are not physically meaningful, and because of that, using this
+    function is not recommended.
+
     :param sinogram_in: Sinogram to add noise to.
     :type sinogram_in: :class:`numpy.ndarray`
     :param I0: Background intensity. Lower values lead to higher noise.
@@ -97,6 +113,17 @@ def add_noise_to_sino(sinogram_in, I0, seed=None):
 
 def legacy_add_noise_to_sino(sinogram_in, I0, seed=None):
     """Adds Poisson noise to a sinogram.
+
+    This function adds Poisson noise to a sinogram. It assumes the input
+    sinogram is in the linear attenuation domain. The conversion to the
+    photon count domain is done by normalizing its maximum value to -1.0,
+    taking the exponential, and scaling by I0. After that, Poisson noise is
+    generated. The result is then converted back to the linear
+    attenuation domain by inverting the conversion to photon counts.
+
+    Please note that this normalization of the maximum value yields values
+    that are not physically meaningful, and because of that, using this
+    function is not recommended.
 
     :param sinogram_in: Sinogram to add noise to.
     :type sinogram_in: :class:`numpy.ndarray`
