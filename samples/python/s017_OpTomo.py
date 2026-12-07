@@ -45,14 +45,15 @@ proj_id = astra.create_projector('cuda', proj_geom, vol_geom)
 W = ProjectionOperator(proj_id)
 
 # Inputs and outputs of the projection operator are 1D vectors
-sinogram = W @ phantom.flatten()
+# Use .ravel() to flatten without making a copy (when possible)
+sinogram = W @ phantom.ravel()
 sinogram = sinogram.reshape([180, 384])
 
 plt.figure()
 plt.imshow(sinogram)
 
 # Run the lsqr linear solver
-output = scipy.sparse.linalg.lsqr(W, sinogram.flatten(), iter_lim=150)
+output = scipy.sparse.linalg.lsqr(W, sinogram.ravel(), iter_lim=150)
 rec = output[0].reshape([256, 256])
 
 plt.figure()
