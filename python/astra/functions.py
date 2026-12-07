@@ -34,6 +34,7 @@ from copy import deepcopy
 
 from . import creators as ac
 import numpy as np
+import warnings
 
 from . import data2d
 from . import data3d
@@ -81,6 +82,20 @@ def data_op(op, data, scalar, gpu_core, mask=None):
 
 
 def add_noise_to_sino(sinogram_in, I0, seed=None):
+    """Adds Poisson noise to a sinogram.
+
+    :param sinogram_in: Sinogram to add noise to.
+    :type sinogram_in: :class:`numpy.ndarray`
+    :param I0: Background intensity. Lower values lead to higher noise.
+    :type I0: :class:`float`
+    :returns:  :class:`numpy.ndarray` -- the sinogram with added noise.
+
+    """
+    warnings.warn("The function astra.add_noise_to_sino is deprecated in astra-2.6 and will be removed in astra-3.0. Please consider using other tools to generate noise, or use astra.legacy_add_noise_to_sino if you need this exact behaviour for continuity or reproducibility.", category=FutureWarning, stacklevel=2)
+
+    return legacy_add_noise_to_sino(sinogram_in, I0, seed)
+
+def legacy_add_noise_to_sino(sinogram_in, I0, seed=None):
     """Adds Poisson noise to a sinogram.
 
     :param sinogram_in: Sinogram to add noise to.
