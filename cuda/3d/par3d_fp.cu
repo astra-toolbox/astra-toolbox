@@ -277,22 +277,21 @@ __global__ void par3D_FP_diff_t(float* D_projData, unsigned int projPitch,
 
 		// Along layers (DIFF == 0), border mode is not supported, so we need to
 		// implement zero-padding ourselves
-		const int startSlice = (DIFF == 0) ? -1 : 0;
-		const int endSlice = (DIFF == 0) ? sliceCount + 1 : sliceCount;
+		const int sliceOffset = (DIFF == 0) ? 1 : 0;
 
-		float fx = ax * (fStartSlice + startSlice) + bx + 0.5f*blockDims.iVolX - 0.5f + 0.5f;
-		float fy = ay * (fStartSlice + startSlice) + by + 0.5f*blockDims.iVolY - 0.5f + 0.5f;
+		float fx = ax * (fStartSlice - sliceOffset) + bx + 0.5f*blockDims.iVolX - 0.5f + 0.5f;
+		float fy = ay * (fStartSlice - sliceOffset) + by + 0.5f*blockDims.iVolY - 0.5f + 0.5f;
 
 		float fdS, fS;
 		if (TIMESS) {
 			fdS = copysignf(fDistCorr, fRayZ);
-			fS = (fStartSlice + startSlice - fDetZ) * fdS;
+			fS = (fStartSlice - sliceOffset - fDetZ) * fdS;
 		} else {
 			fdS = 0.0f;
 			fS = 1.0f;
 		}
 
-		for (int s = startSlice; s < endSlice; ++s)
+		for (int s = -sliceOffset; s < sliceCount + sliceOffset; ++s)
 		{
 			// derivative in direction 0: we sample at cusp between neighbouring voxel planes, so take avg of neighbours
 			// derivative in directions 1 or 2: use slope between samples at two nearest voxel planes
