@@ -45,6 +45,7 @@ from . import plugin
 from . import plugins
 from . import projector
 from . import projector3d
+from . import solvers
 
 from .astra import (
     get_gpu_info,
