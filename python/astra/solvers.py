@@ -69,11 +69,11 @@ def SIRT(
 
     R = W.FP(np.ones(v.shape, dtype=np.float32))
     R[R < EPS] = np.inf
-    R = 1 / R
+    np.reciprocal(R, out=R)
 
     mrC = W.BP(np.ones(s.shape, dtype=np.float32))
     mrC[mrC < EPS] = np.inf
-    mrC = -relaxation / mrC
+    np.divide(-relaxation, mrC, out=mrC)
 
     tv = np.zeros(v.shape, dtype=np.float32)
     ts = np.zeros(s.shape, dtype=np.float32)
@@ -140,8 +140,7 @@ def CGLS(operator, projections, n_iterations, x0=None, out=None):
         alpha = gamma / np.dot(w.ravel(), w.ravel())
 
         # v += alpha * p
-        z[:] = p
-        z *= alpha
+        np.multiply(p, alpha, out=z)
         v += z
 
         # r -= alpha * w
