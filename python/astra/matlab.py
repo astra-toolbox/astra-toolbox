@@ -42,6 +42,10 @@ from . import projector_c
 from . import algorithm_c
 from . import matrix_c
 
+def show_deprecated_matlab_interface_warning(name):
+    import warnings
+    warnings.warn("The astra.matlab." + name + " interface is deprecated in astra-2.6 and will be removed in astra-3.0. Please use the astra." + name + " submodule directly.", category=FutureWarning, stacklevel=3)
+
 
 def astra(command, *args):
     """MATLAB-like interface to the :mod:`astra.astra` module
@@ -51,6 +55,7 @@ def astra(command, *args):
     ``astra.m.astra('use_cuda')`` -- Check if CUDA is enabled.
     
     """
+    show_deprecated_matlab_interface_warning('astra')
     return getattr(astra_c, command)(*args)
 
 
@@ -62,6 +67,7 @@ def data2d(command, *args):
     ``astra.m.data2d('create',type,geometry,data)`` -- Create a 2D object.
     
     """
+    show_deprecated_matlab_interface_warning('data2d')
     return getattr(data2d_c, command)(*args)
 
 
@@ -73,6 +79,7 @@ def data3d(command, *args):
     ``astra.m.data3d('get',i)`` -- Get 3D object data.
     
     """
+    show_deprecated_matlab_interface_warning('data3d')
     return getattr(data3d_c, command)(*args)
 
 
@@ -84,6 +91,7 @@ def projector(command, *args):
     ``astra.m.projector('volume_geometry',i)`` -- Get volume geometry.
     
     """
+    show_deprecated_matlab_interface_warning('projector')
     return getattr(projector_c, command)(*args)
 
 
@@ -95,6 +103,7 @@ def matrix(command, *args):
     ``astra.m.matrix('delete',i)`` -- Delete a matrix.
     
     """
+    show_deprecated_matlab_interface_warning('matrix')
     return getattr(matrix_c, command)(*args)
 
 
@@ -106,6 +115,7 @@ def algorithm(command, *args):
     ``astra.m.algorithm('run',i,1000)`` -- Run an algorithm with 1000 iterations.
     
     """
+    show_deprecated_matlab_interface_warning('algorithm')
     if command == 'iterate':
         command = 'run'
     return getattr(algorithm_c, command)(*args)

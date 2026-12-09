@@ -25,6 +25,12 @@
 
 from . import algorithm_c as a
 
+def check_deprecated_option(config, name, newname):
+    import warnings
+    for N in "option", "options", "Option", "Options":
+        if N in config and isinstance(config[N], dict) and name in config[N]:
+            warnings.warn(name + " is deprecated in astra-2.6 and will be removed in astra-3.0. Please use '" + newname + "' instead.", category=FutureWarning, stacklevel=3)
+
 def create(config):
     """Create algorithm object.
     
@@ -33,6 +39,8 @@ def create(config):
     :returns: :class:`int` -- the ID of the constructed object.
     
     """
+    check_deprecated_option(config, "UseMinConstraint", "MinConstraint")
+    check_deprecated_option(config, "UseMaxConstraint", "MaxConstraint")
     return a.create(config)
 
 def run(i, iterations=1):

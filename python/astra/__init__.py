@@ -66,6 +66,7 @@ from .creators import (
 )
 from .extrautils import clipCircle
 from .functions import (
+    legacy_add_noise_to_sino,
     add_noise_to_sino,
     clear,
     data_op,
