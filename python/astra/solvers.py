@@ -138,6 +138,8 @@ def CGLS(operator, projections, n_iterations, x0=None, out=None):
 
         # alpha = gamma / <w,w>
         alpha = gamma / np.dot(w.ravel(), w.ravel())
+        if not np.isfinite(alpha):
+            break
 
         # v += alpha * p
         np.multiply(p, alpha, out=z)
@@ -153,6 +155,8 @@ def CGLS(operator, projections, n_iterations, x0=None, out=None):
         # beta = <z,z> / gamma
         newgamma = np.dot(z.ravel(), z.ravel())
         beta = newgamma / gamma
+        if not np.isfinite(beta):
+            break
 
         # gamma = <z,z>
         gamma = newgamma
