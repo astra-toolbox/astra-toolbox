@@ -33,6 +33,16 @@ from .log import AstraError
 import inspect
 import traceback
 
+def show_deprecated_plugin_warning(className):
+    import warnings
+    from .plugins import SIRTPlugin, CGLSPlugin
+    if className is SIRTPlugin:
+        warnings.warn("Plugin support is deprecated in astra-2.6 and will be removed in astra-3.0. Instead of SIRT-PLUGIN, please use the function astra.solvers.SIRT.", category=FutureWarning, stacklevel=3)
+    elif className is CGLSPlugin:
+        warnings.warn("Plugin support is deprecated in astra-2.6 and will be removed in astra-3.0. Instead of CGLS-PLUGIN, please use the function astra.solvers.CGLS.", category=FutureWarning, stacklevel=3)
+    else:
+        warnings.warn("Plugin support is deprecated in astra-2.6 and will be removed in astra-3.0.", category=FutureWarning, stacklevel=3)
+
 class base(object):
 
     def astra_init(self, cfg):
@@ -104,6 +114,7 @@ def register(className):
     :type className: :class:`str` or :class:`class`
     
     """
+    show_deprecated_plugin_warning(className)
     p.register(className)
 
 def get_registered():
