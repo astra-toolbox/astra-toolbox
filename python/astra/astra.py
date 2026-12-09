@@ -78,6 +78,15 @@ def delete(ids):
     """
     return a.delete(ids)
 
+def get_type(idx):
+    """Get the type of an astra object. Returns None for invalid objects.
+
+    :param idx: ID of the object to query
+    :type idx: :class:`int`
+
+    """
+    return a.get_type(idx)
+
 def info(ids):
     """Print info about an astra object.
     

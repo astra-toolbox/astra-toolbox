@@ -34,6 +34,7 @@ import numpy as np
 from functools import reduce
 
 import operator
+import warnings
 import scipy.sparse.linalg
 
 class OpTomo(scipy.sparse.linalg.LinearOperator):
@@ -107,6 +108,11 @@ class OpTomo(scipy.sparse.linalg.LinearOperator):
         :param v: Volume to forward project.
         :type v: :class:`numpy.ndarray`
         """
+        warnings.warn(
+            "SciPy-based opTomo is deprecated in astra-2.6 and will be removed in "
+            "astra-3.0. Please use astra.scipy.ProjectionOperator instead.",
+            category=FutureWarning,
+        )
         return self.FP(v, out=None).ravel()
 
     def rmatvec(self,s):
@@ -115,6 +121,11 @@ class OpTomo(scipy.sparse.linalg.LinearOperator):
         :param s: The projection data.
         :type s: :class:`numpy.ndarray`
         """
+        warnings.warn(
+            "SciPy-based opTomo is deprecated in astra-2.6 and will be removed in "
+            "astra-3.0. Please use astra.scipy.ProjectionOperator instead.",
+            category=FutureWarning,
+        )
         return self.BP(s, out=None).ravel()
 
     def __mul__(self,v):
@@ -229,8 +240,7 @@ class OpTomoTranspose(scipy.sparse.linalg.LinearOperator):
     """
     def __init__(self,parent):
         self.parent = parent
-        self.dtype = np.float32
-        self.shape = (parent.shape[1], parent.shape[0])
+        super().__init__( np.float32, (self.parent.vsize, self.parent.ssize) )
         try:
             self.T = self.parent
         except AttributeError:

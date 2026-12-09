@@ -100,6 +100,10 @@ def projection_geometry(i):
     del cfg
     return dct
 
+def projection_shape(i):
+    cdef CProjector2D * proj = getObject(i)
+    return ( proj.getProjectionGeometry().getProjectionAngleCount(),
+             proj.getProjectionGeometry().getDetectorCount() )
 
 def volume_geometry(i):
     cdef CProjector2D * proj = getObject(i)
@@ -107,6 +111,11 @@ def volume_geometry(i):
     dct = utils.configToDict(cfg)
     del cfg
     return dct
+
+def volume_shape(i):
+    cdef CProjector2D * proj = getObject(i)
+    return ( proj.getVolumeGeometry().getGridRowCount(),
+             proj.getVolumeGeometry().getGridColCount() )
 
 
 def weights_single_ray(i, projection_index, detector_index):

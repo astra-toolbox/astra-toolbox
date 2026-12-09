@@ -378,6 +378,7 @@ PYTHON_PY=\
 	astra/projector3d.py \
 	astra/projector.py \
 	astra/pythonutils.py \
+	astra/scipy.py \
 	astra/solvers.py \
 	astra/tests.py
 

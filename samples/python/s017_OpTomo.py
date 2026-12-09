@@ -24,6 +24,7 @@
 # -----------------------------------------------------------------------
 
 import astra
+from astra.scipy import ProjectionOperator
 import numpy as np
 import scipy.sparse.linalg
 import matplotlib.pyplot as plt
@@ -36,16 +37,18 @@ proj_geom = astra.create_proj_geom(
 )
 
 # As before, create a sinogram from a phantom
-phantom_id, P = astra.data2d.shepp_logan(vol_geom)
+phantom_id, phantom = astra.data2d.shepp_logan(vol_geom)
+plt.imshow(phantom)
 proj_id = astra.create_projector('cuda', proj_geom, vol_geom)
 
-# construct the OpTomo object
-W = astra.OpTomo(proj_id)
+# Construct the projection operator
+W = ProjectionOperator(proj_id)
 
-sinogram = W * P
+# Inputs and outputs of the projection operator are 1D vectors
+# Use .ravel() to flatten without making a copy (when possible)
+sinogram = W @ phantom.ravel()
 sinogram = sinogram.reshape([180, 384])
 
-plt.imshow(P)
 plt.figure()
 plt.imshow(sinogram)
 
