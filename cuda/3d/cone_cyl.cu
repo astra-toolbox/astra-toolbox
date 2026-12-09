@@ -358,7 +358,7 @@ __global__ void cylcone_BP_t(float* D_volData, unsigned int volPitch,
 		ay /= fvy;
 
 		const float bx = fSrcX / fvx - ax * fSrcZ;
-		const float by = fSrcY / fvy - ax * fSrcZ;
+		const float by = fSrcY / fvy - ay * fSrcZ;
 
 		ax *= fvz;
 		ay *= fvz;
@@ -520,6 +520,16 @@ bool ConeCylFP_t::sortProjections(const SDimensions3D& dims, const std::vector<S
 	return true;
 }
 
+// Voxel sizes along the X, Y, Z axes of the volume as permuted in RayDrivenProjector3D::project
+static float3 permutedVoxelSize(const SProjectorParams3D& params, int majordim)
+{
+	const float voxelSize[] = { params.volScale.fX, params.volScale.fY, params.volScale.fZ };
+	const int PX[] = { 1, 0, 0 };
+	const int PY[] = { 2, 2, 1 };
+	const int PZ[] = { 0, 1, 2 };
+	return make_float3(voxelSize[PX[majordim]], voxelSize[PY[majordim]], voxelSize[PZ[majordim]]);
+}
+
 bool ConeCylFP_t::dispatchKernel(float *D_projData, unsigned int projPitch,
                                  cudaTextureObject_t D_texObj,
                                  float fStartSlice,
@@ -529,14 +539,12 @@ bool ConeCylFP_t::dispatchKernel(float *D_projData, unsigned int projPitch,
                                  int majordim,
                                  cudaStream_t stream)
 {
-	bool cube = isVolCube(params);
-	SCALE_CUBE scube = getCubeScaling(params);
-	SCALE_NONCUBE snoncube = getGenericScaling(params, majordim);
+	const float3 voxelSize = permutedVoxelSize(params, majordim);
 
 	dim3 dimBlock(g_detBlockU, g_anglesPerBlock);
 	dim3 dimGrid = computeGrid3Ceil(blockDims.iProjU, g_detBlockU, blockDims.iProjV, g_detBlockV, blockDims.iProjAngles, g_anglesPerBlock);
 
-	cylcone_FP_t<<<dimGrid, dimBlock, 0, stream>>>(D_projData, projPitch, D_texObj, fStartSlice, blockDims, dims.iProjAngles, m_fDetRadius, params.volScale.fX, params.volScale.fY, params.volScale.fZ, params.fOutputScale);
+	cylcone_FP_t<<<dimGrid, dimBlock, 0, stream>>>(D_projData, projPitch, D_texObj, fStartSlice, blockDims, dims.iProjAngles, m_fDetRadius, voxelSize.x, voxelSize.y, voxelSize.z, params.fOutputScale);
 
 	return true;
 }
@@ -550,14 +558,12 @@ bool ConeCylFP_t::dispatchKernel_BP(float *D_volData, unsigned int volPitch,
                                     int majordim,
                                     cudaStream_t stream)
 {
-	bool cube = isVolCube(params);
-	SCALE_CUBE scube = getCubeScaling(params);
-	SCALE_NONCUBE snoncube = getGenericScaling(params, majordim);
+	const float3 voxelSize = permutedVoxelSize(params, majordim);
 
 	dim3 dimBlock(g_detBlockU, g_anglesPerBlock);
 	dim3 dimGrid = computeGrid3Ceil(blockDims.iProjU, g_detBlockU, blockDims.iProjV, g_detBlockV, blockDims.iProjAngles, g_anglesPerBlock);
 
-	cylcone_BP_t<<<dimGrid, dimBlock, 0, stream>>>(D_volData, volPitch, D_projData, projPitch, fStartSlice, blockDims, dims.iProjAngles, m_fDetRadius, params.volScale.fX, params.volScale.fY, params.volScale.fZ); // TODO? params.fOutputScale);
+	cylcone_BP_t<<<dimGrid, dimBlock, 0, stream>>>(D_volData, volPitch, D_projData, projPitch, fStartSlice, blockDims, dims.iProjAngles, m_fDetRadius, voxelSize.x, voxelSize.y, voxelSize.z); // TODO? params.fOutputScale);
 
 	return true;
 }
