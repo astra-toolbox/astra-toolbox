@@ -31,11 +31,11 @@ copy %R%\COPYING COPYING.txt
 copy %B_VCREDIST_PATH% .
 
 mkdir mex
-copy %R%\build\msvc\bin\x64\Release_CUDA\*.mexw64 mex
-copy %R%\build\msvc\bin\x64\Release_CUDA\AstraCuda64.dll mex
-copy %R%\build\msvc\bin\x64\Release_CUDA\AstraCuda64.lib mex
-copy "%B_CUDA_PATH%\bin\cudart64_12.dll" mex
-copy "%B_CUDA_PATH%\bin\cufft64_11.dll" mex
+copy %R%\build\msvc\bin\x64\Release_CUDA\*.mexw64 mex || goto :fail
+copy %R%\build\msvc\bin\x64\Release_CUDA\AstraCuda64.dll mex || goto :fail
+copy %R%\build\msvc\bin\x64\Release_CUDA\AstraCuda64.lib mex || goto :fail
+copy "%B_CUDA_PATH%\bin\cudart64_12.dll" mex || goto :fail
+copy "%B_CUDA_PATH%\bin\cufft64_11.dll" mex || goto :fail
 
 pause
 
@@ -50,7 +50,7 @@ copy %R%\COPYING COPYING.txt
 
 copy %B_VCREDIST_PATH% .
 
-copy %R%\python\dist\*.whl .
+copy %R%\python\dist\*.whl . || goto :fail
 
 (
 echo -----------------------------------------------------------------------
@@ -81,3 +81,10 @@ cd %R%\build\msvc\release
 %B_PYTHON_PATH%\python -c "import shutil; shutil.make_archive('astra-toolbox-%B_RELEASE_VERSION%-python%B_PYTHON_TAG%-win-x64', 'zip', 'python313')"
 
 pause
+exit /b 0
+
+:fail
+echo.
+echo ERROR: build failed, see the output above
+pause
+exit /b 1

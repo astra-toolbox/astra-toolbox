@@ -7,12 +7,10 @@ set B_CUDA_PATH=%CUDA_PATH_V12_9%
 set ORIGIN=%CD%
 set REPOROOT=%~dp0\..\..
 
-call "%B_VCVARS_PATH%" 10.0.22621.0
-if errorlevel 1 goto :error
+call "%B_VCVARS_PATH%" 10.0.22621.0 || goto :fail
 
 cd /D "%REPOROOT%\build\msvc"
-msbuild astra.sln /p:Configuration=Release_CUDA /p:Platform=x64 /t:astra /maxcpucount:20
-if errorlevel 1 goto :error
+msbuild astra.sln /p:Configuration=Release_CUDA /p:Platform=x64 /t:astra /maxcpucount:20 || goto :fail
 
 cd /D "%REPOROOT%\python"
 if not exist "%REPOROOT%\build\pypi\pkgs" mkdir "%REPOROOT%\build\pypi\pkgs"
@@ -34,8 +32,7 @@ for %%P in (
 ) do (
     if exist ".\build" rmdir /s /q ".\build"
     "%%~P\python" -m pip uninstall -y astra-toolbox
-    "%%~P\python" -m pip wheel --no-build-isolation --no-deps --no-cache-dir .
-    if errorlevel 1 goto :error
+    "%%~P\python" -m pip wheel --no-build-isolation --no-deps --no-cache-dir . || goto :fail
     move "*.whl" "%REPOROOT%\build\pypi\pkgs\"
 )
 
@@ -43,7 +40,8 @@ cd /d "%ORIGIN%"
 endlocal
 exit /b 0
 
-:error
-cd /d "%ORIGIN%"
-endlocal
+:fail
+echo.
+echo ERROR: build failed, see the output above
+pause
 exit /b 1
