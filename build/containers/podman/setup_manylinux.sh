@@ -7,6 +7,8 @@ set -e
 setup_download $CUDA129
 setup_download $CUDA133
 
+podman pull quay.io/pypa/manylinux_2_28_x86_64
+
 ctr=$(buildah from quay.io/pypa/manylinux_2_28_x86_64:latest)
 
 setup_cuda $CUDA129

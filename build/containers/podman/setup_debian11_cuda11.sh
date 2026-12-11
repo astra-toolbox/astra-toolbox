@@ -6,6 +6,8 @@ set -e
 
 setup_download $MINICONDA $CUDA111 $CUDA112 $CUDA113 $CUDA114 $CUDA115 $CUDA116 $CUDA117 $CUDA118
 
+podman pull docker.io/library/debian:11
+
 ctr=$(buildah from debian:11)
 
 setup_base
