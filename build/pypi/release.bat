@@ -36,8 +36,6 @@ for %%P in (
     move "*.whl" "%REPOROOT%\build\pypi\pkgs\"
 )
 
-cd /d "%ORIGIN%"
-endlocal
 exit /b 0
 
 :fail

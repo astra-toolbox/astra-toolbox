@@ -1,4 +1,5 @@
 @echo off
+setlocal
 
 cd /D %~dp0
 cd ..\..
@@ -30,7 +31,6 @@ copy ..\build\msvc\bin\x64\Release_CUDA\AstraCuda64.dll astra || goto :fail
 mkdir dist
 move *.whl dist || goto :fail
 
-cd /D %~dp0
 pause
 exit /b 0
 
