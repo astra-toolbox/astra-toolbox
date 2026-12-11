@@ -69,7 +69,7 @@ echo This directory contains pre-built Python modules for the ASTRA Toolbox.
 echo.
 echo It has been built with python %B_PYTHON_VERSION%, installed via Chocolatey.
 echo.
-echo To use it, run 'pip3 install astra_toolbox-%B_RELEASE_VERSION%-cp312-cp312-win_amd64.whl'
+echo To use it, run 'pip3 install astra_toolbox-%B_RELEASE_VERSION%-cp%B_PYTHON_TAG%cp%B_PYTHON_TAG%-win_amd64.whl'
 echo.
 echo Sample code can be found in the samples\ directory.
 ) > README.txt
@@ -78,6 +78,6 @@ pause
 
 cd %R%\build\msvc\release
 %B_PYTHON_PATH%\python -c "import shutil; shutil.make_archive('astra-toolbox-%B_RELEASE_VERSION%-matlab-win-x64', 'zip', 'matlab')"
-%B_PYTHON_PATH%\python -c "import shutil; shutil.make_archive('astra-toolbox-%B_RELEASE_VERSION%-python313-win-x64', 'zip', 'python313')"
+%B_PYTHON_PATH%\python -c "import shutil; shutil.make_archive('astra-toolbox-%B_RELEASE_VERSION%-python%B_PYTHON_TAG%-win-x64', 'zip', 'python313')"
 
 pause
