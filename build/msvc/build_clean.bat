@@ -2,7 +2,7 @@
 
 call "%~dp0build_env.bat"
 
-call "%B_VC%\vcvars64.bat"
+call "%B_VCVARS_PATH%"
 
 cd %~dp0
 

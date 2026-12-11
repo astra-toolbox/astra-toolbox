@@ -1,13 +1,13 @@
 @echo off
 setlocal
 
-set B_VC=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\
+set B_VCVARS_PATH=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat
 set B_CUDA_PATH=%CUDA_PATH_V12_9%
 
 set ORIGIN=%CD%
 set REPOROOT=%~dp0\..\..
 
-call "%B_VC%\vcvars64.bat" 10.0.22621.0
+call "%B_VCVARS_PATH%" 10.0.22621.0
 if errorlevel 1 goto :error
 
 cd /D "%REPOROOT%\build\msvc"
@@ -26,7 +26,6 @@ copy ..\build\msvc\bin\x64\Release_CUDA\AstraCuda64.lib astra.lib
 copy ..\build\msvc\bin\x64\Release_CUDA\AstraCuda64.dll astra
 
 for %%P in (
-    "C:\Python310"
     "C:\Python310"
     "C:\Python311"
     "C:\Python312"
