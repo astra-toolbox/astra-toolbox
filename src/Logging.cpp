@@ -36,6 +36,10 @@ along with the ASTRA Toolbox. If not, see <http://www.gnu.org/licenses/>.
 
 namespace astra {
 
+namespace {
+thread_local std::string last_error_message;
+}
+
 std::once_flag clog_initialization_flag;
 
 
@@ -190,13 +194,13 @@ void CLogger::_assureIsInitialized()
 
 void CLogger::_setLastErrMsg(const char *sfile, int sline, const char *fmt, va_list ap)
 {
-	m_sLastErrMsg = StringUtil::vformat(fmt, ap);
+	last_error_message = StringUtil::vformat(fmt, ap);
 }
 
 std::string CLogger::getLastErrMsg()
 {
-	std::string err_msg = m_sLastErrMsg;
-	m_sLastErrMsg.clear();
+	std::string err_msg = last_error_message;
+	last_error_message.clear();
 	return err_msg;
 }
 
@@ -226,11 +230,5 @@ bool CLogger::setCallbackScreen(void (*cb)(const char *msg, size_t len)){
 bool CLogger::m_bEnabledScreen = true;
 bool CLogger::m_bEnabledFile = true;
 bool CLogger::m_bFileProvided = false;
-#ifndef _MSC_VER
-thread_local std::string CLogger::m_sLastErrMsg;
-#else
-// thread_local and _AstraExport don't work together on Windows
-std::string CLogger::m_sLastErrMsg;
-#endif
 
 }
