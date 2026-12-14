@@ -7,7 +7,7 @@ set R=%CD%
 
 call "%~dp0build_env.bat"
 
-call "%B_VCVARS_PATH%" 10.0.22621.0 || goto :fail
+call "%B_VCVARS_PATH%" %B_WINSDK_VERSION% || goto :fail
 
 cd /D %~dp0
 

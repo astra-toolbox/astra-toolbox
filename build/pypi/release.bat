@@ -2,12 +2,13 @@
 setlocal
 
 set B_VCVARS_PATH=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat
+set B_WINSDK_VERSION=10.0.26100.0
 set B_CUDA_PATH=%CUDA_PATH_V12_9%
 
 set ORIGIN=%CD%
 set REPOROOT=%~dp0\..\..
 
-call "%B_VCVARS_PATH%" 10.0.22621.0 || goto :fail
+call "%B_VCVARS_PATH%" %B_WINSDK_VERSION% || goto :fail
 
 cd /D "%REPOROOT%\build\msvc"
 msbuild astra.sln /p:Configuration=Release_CUDA /p:Platform=x64 /t:astra /maxcpucount:20 || goto :fail

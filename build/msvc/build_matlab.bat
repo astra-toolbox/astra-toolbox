@@ -3,7 +3,7 @@ setlocal
 
 call "%~dp0build_env.bat"
 
-call "%B_VCVARS_PATH%" || goto :fail
+call "%B_VCVARS_PATH%" %B_WINSDK_VERSION% || goto :fail
 
 cd /D %~dp0
 
