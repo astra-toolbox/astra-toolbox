@@ -1,14 +1,14 @@
-choco install -y python310 --version=3.10.11
 choco install -y python311 --version=3.11.9
 choco install -y python312 --version=3.12.10
 choco install -y python313 --version=3.13.11
 choco install -y python314 --version=3.14.0
+choco install -y python315 --version=3.15.3
 
-C:\python310\python -m pip install numpy scipy cython setuptools wheel tomli
 C:\python311\python -m pip install numpy scipy cython setuptools wheel
 C:\python312\python -m pip install numpy scipy cython setuptools wheel
 C:\python313\python -m pip install numpy scipy cython setuptools wheel
 C:\python314\python -m pip install numpy scipy cython setuptools wheel
+C:\python315\python -m pip install numpy scipy cython setuptools wheel
 
 choco install -y miniconda3
 C:\tools\miniconda3\shell\condabin\conda-hook.ps1

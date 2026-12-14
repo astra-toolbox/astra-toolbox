@@ -30,6 +30,7 @@ for %%P in (
     "C:\Python312"
     "C:\Python313"
     "C:\Python314"
+    "C:\Python315"
 ) do (
     if exist ".\build" rmdir /s /q ".\build"
     "%%~P\python" -m pip uninstall -y astra-toolbox
