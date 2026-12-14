@@ -19,7 +19,9 @@ __pycache__
 /python/dist/*
 /python/astra_toolbox.egg-info/*
 /python/build/
-/python/astra.lib
+/python/*.lib
+/python/astra/*.dll
+/python/astra/config.py
 
 /build/conda/pkgs/*
 /build/pypi/pkgs/*
