@@ -64,7 +64,7 @@ bool mul_SART(astra::CData2D *dst, const astra::CData2D *src, int angle)
 	const float *src_ptr = (float*)srcs->getPtr().ptr;
 	src_ptr += angle * (srcs->getPtr().pitch / sizeof(float));
 
-	dim3 blockSize(16,16);
+	dim3 blockSize(16,1);
 	dim3 gridSize((dims[0]+15)/16, 1);
 
 	cudaStream_t stream;
