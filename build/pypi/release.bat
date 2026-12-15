@@ -25,7 +25,6 @@ copy ..\build\msvc\bin\x64\Release_CUDA\AstraCuda64.lib astra.lib
 copy ..\build\msvc\bin\x64\Release_CUDA\AstraCuda64.dll astra
 
 for %%P in (
-    "C:\Python310"
     "C:\Python311"
     "C:\Python312"
     "C:\Python313"
