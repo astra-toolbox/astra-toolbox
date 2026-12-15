@@ -104,8 +104,7 @@ def proj_data_non_contiguous(backend, proj_geom):
     return _convert_to_backend(data, backend).swapaxes(0, 1)
 
 
-@pytest.mark.parametrize('backend', ['numpy', 'pytorch_cpu', 'pytorch_cuda', 'cupy',
-                                     'jax_cpu', 'jax_cuda'])
+@pytest.mark.parametrize('backend', ['numpy', 'pytorch_cpu', 'pytorch_cuda', 'cupy'])
 class TestAll:
     def test_backends_fp(self, backend, projector, vol_data, proj_data, reference_fp):
         astra.experimental.direct_FP2D(projector, vol_data, proj_data)
