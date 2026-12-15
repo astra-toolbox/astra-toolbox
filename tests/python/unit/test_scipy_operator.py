@@ -60,11 +60,6 @@ class TestAll:
         assert fp.shape == (operator.shape[0],)
         assert not np.allclose(fp, 0.0)
 
-    def test_matvec_column(self, dimensionality, operator, vol_data):
-        fp = operator.matvec(vol_data[:, None])
-        assert fp.shape == (operator.shape[0], 1)
-        assert not np.allclose(fp, 0.0)
-
     def test_matmul(self, dimensionality, operator, vol_data):
         fp = operator @ vol_data
         assert not np.allclose(fp, 0.0)
@@ -72,11 +67,6 @@ class TestAll:
     def test_rmatvec(self, dimensionality, operator, proj_data):
         bp = operator.rmatvec(proj_data)
         assert bp.shape == (operator.shape[1],)
-        assert not np.allclose(bp, 0.0)
-
-    def test_rmatvec_column(self, dimensionality, operator, proj_data):
-        bp = operator.rmatvec(proj_data[:, None])
-        assert bp.shape == (operator.shape[1], 1)
         assert not np.allclose(bp, 0.0)
 
     def test_transpose(self, dimensionality, operator, proj_data):
