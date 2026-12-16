@@ -32,6 +32,7 @@ for %%P in (
     "C:\Python315"
 ) do (
     if exist ".\build" rmdir /s /q ".\build"
+    if exist ".\astra\*.cpp" del /q ".\astra\*.cpp"
     "%%~P\python" -m pip uninstall -y astra-toolbox
     "%%~P\python" -m pip wheel --no-build-isolation --no-deps --no-cache-dir . || goto :fail
     move "*.whl" "%REPOROOT%\build\pypi\pkgs\"
