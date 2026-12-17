@@ -3,7 +3,7 @@ import os
 import codecs
 
 vcppguid = "8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942" # C++ project
-siguid = "2150E333-8FDC-42A3-9474-1A3956D46DE8" # project group 
+siguid = "2150E333-8FDC-42A3-9474-1A3956D46DE8" # project group
 
 # to generate a new uuid:
 #
@@ -37,6 +37,10 @@ CUDA_CC = {
   (12,9): "compute_50,sm_50;compute_60,sm_60;compute_70,sm_70;compute_75,sm_75;compute_80,sm_80;compute_86,sm_86;compute_87,sm_87;compute_89,sm_89;compute_90,sm_90;compute_100,sm_100;compute_101,sm_101;compute_120,sm_120;compute_120,compute_120",
   (13,0): "compute_75,sm_75;compute_80,sm_80;compute_86,sm_86;compute_87,sm_87;compute_89,sm_89;compute_90,sm_90;compute_100,sm_100;compute_120,sm_120;compute_120,compute_120",
   (13,1): "compute_75,sm_75;compute_80,sm_80;compute_86,sm_86;compute_87,sm_87;compute_89,sm_89;compute_90,sm_90;compute_100,sm_100;compute_120,sm_120;compute_120,compute_120",
+  (13,2): "compute_75,sm_75;compute_80,sm_80;compute_86,sm_86;compute_87,sm_87;compute_89,sm_89;compute_90,sm_90;compute_100,sm_100;compute_120,sm_120;compute_120,compute_120",
+  (13,3): "compute_75,sm_75;compute_80,sm_80;compute_86,sm_86;compute_87,sm_87;compute_89,sm_89;compute_90,sm_90;compute_100,sm_100;compute_120,sm_120;compute_120,compute_120",
+  (13,4): "compute_75,sm_75;compute_80,sm_80;compute_86,sm_86;compute_87,sm_87;compute_89,sm_89;compute_90,sm_90;compute_100,sm_100;compute_120,sm_120;compute_120,compute_120",
+  (13,5): "compute_75,sm_75;compute_80,sm_80;compute_86,sm_86;compute_87,sm_87;compute_89,sm_89;compute_90,sm_90;compute_100,sm_100;compute_120,sm_120;compute_120,compute_120",
 }
 
 TOOLSET= {
@@ -502,7 +506,7 @@ class Configuration:
     if self.debug:
       n += "D"
     return n
-      
+
 
 
 configs = [ Configuration(a,b) for a in [ True, False ] for b in [ True, False ] ]
