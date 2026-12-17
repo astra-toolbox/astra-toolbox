@@ -22,7 +22,3 @@ Requirements: conda-build, git, [Visual Studio 2017](https://community.chocolate
 `conda build -m astra-toolbox\win64_build_config.yaml -c nvidia astra-toolbox`
 6. Test the previously built libastra packages:
 `conda build -c nvidia --test C:\ProgramData\miniconda3\conda-bld\win-64\libastra*.conda`
-
-# Local installation
-
-The built packages can be installed locally using `conda install astra-toolbox -c nvidia -c local`.
