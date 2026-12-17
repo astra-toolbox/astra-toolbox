@@ -1,4 +1,15 @@
-**The ASTRA Toolbox** provides high-performance GPU primitives for 2D and 3D tomography. It supports 2D parallel and fan beam, and 3D parallel and cone beam geometries.  All of them have highly flexible source/detector positioning. A large number of 2D and 3D algorithms are available, including FBP, SIRT, SART, CGLS. The basic forward and backward projection operations are GPU-accelerated, and directly callable from Python to enable building new algorithms.
+**The ASTRA Toolbox** provides high-performance GPU primitives for 2D and 3D tomography.
+Its features include:
+
+* Support for 2D parallel and fan beam, as well as 3D parallel and cone beam geometries
+  with highly flexible source/detector positioning.
+* A number of 2D and 3D reconstruction algorithms, including FBP, SIRT, SART and CGLS.
+* GPU-accelerated forward and backward projection operations that are directly callable
+  from Python to enable building new algorithms.
+* Automatic data splitting and support for multiple GPUs in 3D forward projection,
+  backprojection and FDK reconstruction.
+* Zero-copy data exchange through DLPack with Python libraries such as NumPy, PyTorch,
+  CuPy and JAX.
 
 ## References
 

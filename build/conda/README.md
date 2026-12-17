@@ -5,8 +5,8 @@ Building conda packages
 
 Requirements: [podman](https://github.com/containers/podman) and [buildah](https://github.com/containers/buildah).
 
-1. Change to `astra-toolbox/build/conda` directory
-2. Build container images by running the `containers/setup*.sh` scripts
+1. Change to `astra-toolbox/build/containers/podman` directory
+2. Build the desired container images by running the `setup*.sh` scripts
 3. Run `./release.sh`
 
 # Windows
