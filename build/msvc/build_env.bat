@@ -10,4 +10,4 @@ set B_VCVARS_PATH=C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Aux
 set B_WINSDK_VERSION=10.0.26100.0
 set B_VCREDIST_PATH=C:\Users\Vagrant\vc_redist.x64.exe
 
-set B_RELEASE_VERSION=2.6.0
+set B_RELEASE_VERSION=2.6.99

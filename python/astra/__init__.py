@@ -82,7 +82,7 @@ from .tests import (
     test_noCUDA
 )
 
-__version__ = '2.6.0'
+__version__ = '2.6.99'
 
 import os
 
